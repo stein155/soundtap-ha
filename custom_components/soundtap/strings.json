@@ -4,7 +4,14 @@
     "step": {
       "user": {
         "title": "Add a SoundTap speaker",
-        "description": "Speakers on your network are found on their own and show under Discovered in Devices & services. Only fill this in for a speaker that does not show up: its IP address, or soundtap.local.",
+        "description": "These speakers were found on your network. Choose one to add.",
+        "data": {
+          "device": "Speaker"
+        }
+      },
+      "manual": {
+        "title": "Add a SoundTap speaker by address",
+        "description": "Enter the speaker's IP address. soundtap.local works too: the speaker that answers it is added under its own address.",
         "data": {
           "host": "Host"
         },
@@ -44,6 +51,13 @@
     },
     "not_a_soundtap_player": {
       "message": "{entity_id} is not a SoundTap speaker; only SoundTap speakers can be grouped."
+    }
+  },
+  "selector": {
+    "device": {
+      "options": {
+        "manual": "Another speaker: enter its address"
+      }
     }
   }
 }

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Generator
 from ipaddress import ip_address
+from unittest.mock import AsyncMock, patch
 
 from homeassistant.config_entries import SOURCE_USER, SOURCE_ZEROCONF
 from homeassistant.const import CONF_HOST
@@ -15,7 +17,69 @@ from custom_components.soundtap.const import DOMAIN
 
 from .conftest import FakeSoundTap, make_entry
 
-pytestmark = pytest.mark.usefixtures("mock_client")
+pytestmark = pytest.mark.usefixtures("mock_client", "no_discovery")
+
+FOUND = {
+    "SN0123456789": ("Keuken", "192.168.1.20"),
+    "SN9876543210": ("Zolder", "192.168.1.21"),
+}
+
+
+@pytest.fixture
+def no_discovery() -> Generator[AsyncMock]:
+    """Find no speakers on the network unless a test says otherwise."""
+    with patch(
+        "custom_components.soundtap.config_flow.async_discover", return_value={}
+    ) as discover:
+        yield discover
+
+
+async def test_user_flow_picks_found_speaker(hass: HomeAssistant, no_discovery: AsyncMock) -> None:
+    """Found speakers are offered; picking one adds it without an address."""
+    no_discovery.return_value = FOUND
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "user"
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"device": "SN9876543210"}
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["title"] == "Zolder"
+    assert result["data"] == {CONF_HOST: "192.168.1.21"}
+    assert result["result"].unique_id == "SN9876543210"
+
+
+async def test_user_flow_hides_added_speakers(
+    hass: HomeAssistant, fake: FakeSoundTap, no_discovery: AsyncMock
+) -> None:
+    """A speaker already added is not offered again; none left means the address form."""
+    no_discovery.return_value = {"SN0123456789": FOUND["SN0123456789"]}
+    make_entry(fake).add_to_hass(hass)
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    assert result["step_id"] == "manual"
+
+
+async def test_user_flow_manual_choice(hass: HomeAssistant, no_discovery: AsyncMock) -> None:
+    """The last option leads to the address form."""
+    no_discovery.return_value = FOUND
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"device": "manual"})
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "manual"
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_HOST: "192.168.1.20"}
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+
+
+async def test_user_flow_discovery_error_falls_back(
+    hass: HomeAssistant, no_discovery: AsyncMock
+) -> None:
+    no_discovery.side_effect = OSError("no multicast")
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    assert result["step_id"] == "manual"
 
 
 def _zeroconf(address: str, device_id: str) -> ZeroconfServiceInfo:
@@ -33,7 +97,7 @@ def _zeroconf(address: str, device_id: str) -> ZeroconfServiceInfo:
 async def test_user_flow(hass: HomeAssistant, fake: FakeSoundTap) -> None:
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
     assert result["type"] is FlowResultType.FORM
-    assert result["step_id"] == "user"
+    assert result["step_id"] == "manual"
 
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {CONF_HOST: "192.168.1.20"}

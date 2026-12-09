@@ -21,8 +21,9 @@ on the speaker, in the SoundTap app or on another phone show at once, without po
    own (`_soundtap._tcp`) and shows under **Discovered**; choose **Add** on each. No IP address
    is needed.
 
-Only for a speaker that does not show up, choose **Add integration > SoundTap** and enter its IP
-address. `soundtap.local` can be entered too. That name belongs to whichever speaker won it, so the
+**Add integration > SoundTap** works too: it lists the speakers it finds on the network to pick
+from. Only for a speaker it does not find, choose the last option and enter its IP address.
+`soundtap.local` can be entered too. That name belongs to whichever speaker won it, so the
 integration stores the address of the speaker that answered. When a speaker gets a new address
 from the router, discovery updates it.
 
