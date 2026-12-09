@@ -327,7 +327,10 @@ class SoundTapMediaPlayer(CoordinatorEntity[SoundTapCoordinator], MediaPlayerEnt
         if kwargs.get(ATTR_MEDIA_ANNOUNCE):
             extra = kwargs.get(ATTR_MEDIA_EXTRA) or {}
             volume = extra.get("volume")
-            if volume is not None:
+            if volume == "current":
+                # The speaker's own volume (an older SoundTap plays its default).
+                volume = -1
+            elif volume is not None:
                 volume = int(volume)
             await self._call(self._client.notify, media_id, volume)
             return

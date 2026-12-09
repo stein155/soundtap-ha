@@ -58,7 +58,9 @@ plays the clip and carries on; nothing has to be restored afterwards. A clip fro
 Assistant's media folder works, as does any `http(s)` URL the speaker can reach.
 
 The volume of the clip goes in `extra`. Without it the speaker uses its notification default.
-The speaker keeps the volume between 10 and 70 (the Wireless Link up to 100).
+The speaker keeps the volume between 10 and 70 (the Wireless Link up to 100). `volume: current`
+plays the clip at the speaker's own volume, at 10 or more; an older SoundTap plays it at its
+default instead.
 
 Each speaker is asked on its own, so several play at the same moment:
 

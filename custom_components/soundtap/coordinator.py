@@ -126,7 +126,10 @@ class SoundTapCoordinator(DataUpdateCoordinator[SoundTapState]):
                 LOGGER.debug("Could not read presets: %s", err)
 
         source = (now or state.now).get("source")
-        if source == SOURCE_MULTIROOM:
+        if "leader" in snapshot:
+            # Newer speakers name the leader in the stream; it is left out when there is none.
+            changes["leader"] = snapshot["leader"] or ""
+        elif source == SOURCE_MULTIROOM:
             if not state.leader or state.now.get("source") != SOURCE_MULTIROOM:
                 try:
                     changes["leader"] = await self.client.leader()

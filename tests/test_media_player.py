@@ -286,3 +286,35 @@ async def test_join_refuses_other_players(hass: HomeAssistant, fake: FakeSoundTa
         await _call(
             hass, SERVICE_JOIN, {ATTR_ENTITY_ID: KEUKEN, ATTR_GROUP_MEMBERS: ["media_player.tv"]}
         )
+
+
+async def test_announce_at_current_volume(hass: HomeAssistant, fake: FakeSoundTap) -> None:
+    await setup_speaker(hass, fake)
+    await _call(
+        hass,
+        SERVICE_PLAY_MEDIA,
+        {
+            ATTR_ENTITY_ID: KEUKEN,
+            ATTR_MEDIA_CONTENT_TYPE: "music",
+            ATTR_MEDIA_CONTENT_ID: "http://192.168.1.5/chime.mp3",
+            ATTR_MEDIA_ANNOUNCE: True,
+            ATTR_MEDIA_EXTRA: {"volume": "current"},
+        },
+    )
+    assert fake.calls == [("notify", ("http://192.168.1.5/chime.mp3", -1))]
+
+
+async def test_streamed_leader(hass: HomeAssistant, speakers: dict[str, FakeSoundTap]) -> None:
+    """A speaker that names its leader in the stream is grouped without asking for it."""
+    keuken, woonkamer = speakers["192.168.1.20"], speakers["192.168.1.21"]
+    await setup_speaker(hass, keuken)
+    await setup_speaker(hass, woonkamer)
+
+    await push(hass, keuken, {"now": NOW, "followers": ["sn9876543210"]})
+    await push(hass, woonkamer, {"now": {**NOW, "source": "MULTIROOM"}, "leader": "192.168.1.20"})
+    # GET /api/multiroom/leader would answer nothing: the stream is what grouped it.
+    assert woonkamer.leader_host == ""
+    assert hass.states.get(WOONKAMER).attributes[ATTR_GROUP_MEMBERS] == [KEUKEN, WOONKAMER]
+
+    await push(hass, woonkamer, {"now": NOW})
+    assert hass.states.get(WOONKAMER).attributes[ATTR_GROUP_MEMBERS] == [WOONKAMER]
