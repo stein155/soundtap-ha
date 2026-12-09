@@ -1,0 +1,49 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Add a SoundTap speaker",
+        "description": "Enter the speaker's IP address. soundtap.local works too: the speaker that answers it is added under its own address.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP address or name of a speaker running SoundTap."
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "SoundTap speaker found",
+        "description": "Add {name} ({host})?"
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the speaker.",
+      "not_soundtap": "The address answered, but not as a SoundTap speaker.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This speaker is already added.",
+      "cannot_connect": "Could not reach the speaker.",
+      "not_soundtap": "This is not a SoundTap speaker."
+    }
+  },
+  "entity": {
+    "update": {
+      "firmware": {
+        "name": "SoundTap"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "The speaker refused the command: {error}"
+    },
+    "unknown_source": {
+      "message": "Unknown source: {source}"
+    },
+    "not_a_soundtap_player": {
+      "message": "{entity_id} is not a SoundTap speaker; only SoundTap speakers can be grouped."
+    }
+  }
+}

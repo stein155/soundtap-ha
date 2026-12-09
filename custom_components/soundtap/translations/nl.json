@@ -1,0 +1,49 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "SoundTap-speaker toevoegen",
+        "description": "Vul het IP-adres van de speaker in. soundtap.local werkt ook: de speaker die daarop antwoordt, wordt onder zijn eigen adres toegevoegd.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP-adres of naam van een speaker met SoundTap."
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "SoundTap-speaker gevonden",
+        "description": "{name} ({host}) toevoegen?"
+      }
+    },
+    "error": {
+      "cannot_connect": "De speaker is niet bereikbaar.",
+      "not_soundtap": "Het adres antwoordt, maar niet als SoundTap-speaker.",
+      "unknown": "Onverwachte fout."
+    },
+    "abort": {
+      "already_configured": "Deze speaker is al toegevoegd.",
+      "cannot_connect": "De speaker is niet bereikbaar.",
+      "not_soundtap": "Dit is geen SoundTap-speaker."
+    }
+  },
+  "entity": {
+    "update": {
+      "firmware": {
+        "name": "SoundTap"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "De speaker weigerde de opdracht: {error}"
+    },
+    "unknown_source": {
+      "message": "Onbekende bron: {source}"
+    },
+    "not_a_soundtap_player": {
+      "message": "{entity_id} is geen SoundTap-speaker; alleen SoundTap-speakers kunnen worden gegroepeerd."
+    }
+  }
+}
