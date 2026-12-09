@@ -19,6 +19,16 @@
           "host": "IP-adres of naam van een speaker met SoundTap."
         }
       },
+      "all_added": {
+        "title": "Alle SoundTap-speakers in je netwerk zijn al toegevoegd",
+        "description": "Home Assistant vond geen SoundTap-speaker die nog niet is toegevoegd. Wil je er een toevoegen die niet gevonden werd, vul dan het IP-adres in. soundtap.local werkt ook.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP-adres of naam van een speaker met SoundTap."
+        }
+      },
       "zeroconf_confirm": {
         "title": "SoundTap-speaker gevonden",
         "description": "{name} ({host}) toevoegen?"

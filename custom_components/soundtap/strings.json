@@ -19,6 +19,16 @@
           "host": "IP address or name of a speaker running SoundTap."
         }
       },
+      "all_added": {
+        "title": "All SoundTap speakers on your network are added already",
+        "description": "Home Assistant found no SoundTap speaker that is not added yet. To add one it could not find, enter its IP address. soundtap.local works too.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP address or name of a speaker running SoundTap."
+        }
+      },
       "zeroconf_confirm": {
         "title": "SoundTap speaker found",
         "description": "Add {name} ({host})?"

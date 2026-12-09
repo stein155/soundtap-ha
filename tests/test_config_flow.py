@@ -53,11 +53,11 @@ async def test_user_flow_picks_found_speaker(hass: HomeAssistant, no_discovery: 
 async def test_user_flow_hides_added_speakers(
     hass: HomeAssistant, fake: FakeSoundTap, no_discovery: AsyncMock
 ) -> None:
-    """A speaker already added is not offered again; none left means the address form."""
+    """A speaker already added is not offered again; none left says so above the address form."""
     no_discovery.return_value = {"SN0123456789": FOUND["SN0123456789"]}
     make_entry(fake).add_to_hass(hass)
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
-    assert result["step_id"] == "manual"
+    assert result["step_id"] == "all_added"
 
 
 async def test_user_flow_manual_choice(hass: HomeAssistant, no_discovery: AsyncMock) -> None:

@@ -106,6 +106,9 @@ class SoundTapConfigFlow(ConfigFlow, domain=DOMAIN):
         configured = self._async_current_ids(include_ignore=False)
         self._found = {k: v for k, v in found.items() if k not in configured}
         if not self._found:
+            if found:
+                # Everything on the network is in already: say so above the address form.
+                return await self.async_step_all_added()
             return await self.async_step_manual()
 
         options = [
@@ -126,6 +129,17 @@ class SoundTapConfigFlow(ConfigFlow, domain=DOMAIN):
 
     async def async_step_manual(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Ask for the speaker's address."""
+        return await self._async_address_step("manual", user_input)
+
+    async def async_step_all_added(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Ask for an address after finding only speakers that are added already."""
+        return await self._async_address_step("all_added", user_input)
+
+    async def _async_address_step(
+        self, step_id: str, user_input: dict[str, Any] | None
+    ) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
             host = user_input[CONF_HOST].strip()
@@ -151,7 +165,7 @@ class SoundTapConfigFlow(ConfigFlow, domain=DOMAIN):
                         data={CONF_HOST: address},
                     )
         return self.async_show_form(
-            step_id="manual",
+            step_id=step_id,
             data_schema=self.add_suggested_values_to_schema(STEP_MANUAL_SCHEMA, user_input),
             errors=errors,
         )
