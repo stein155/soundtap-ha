@@ -4,7 +4,7 @@
     "step": {
       "user": {
         "title": "Add a SoundTap speaker",
-        "description": "Enter the speaker's IP address. soundtap.local works too: the speaker that answers it is added under its own address.",
+        "description": "Speakers on your network are found on their own and show under Discovered in Devices & services. Only fill this in for a speaker that does not show up: its IP address, or soundtap.local.",
         "data": {
           "host": "Host"
         },

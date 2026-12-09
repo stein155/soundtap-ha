@@ -17,11 +17,12 @@ on the speaker, in the SoundTap app or on another phone show at once, without po
 1. In HACS, open the menu, choose **Custom repositories**, and add this repository's URL with
    the type **Integration**.
 2. Install **SoundTap** and restart Home Assistant.
-3. Speakers on the network are found on their own (`_soundtap._tcp`) and show under
-   **Settings > Devices & services**. To add one by hand, choose **Add integration > SoundTap** and
-   enter the speaker's IP address.
+3. Open **Settings > Devices & services**. Every SoundTap speaker on the network is found on its
+   own (`_soundtap._tcp`) and shows under **Discovered**; choose **Add** on each. No IP address
+   is needed.
 
-`soundtap.local` can be entered too. That name belongs to whichever speaker won it, so the
+Only for a speaker that does not show up, choose **Add integration > SoundTap** and enter its IP
+address. `soundtap.local` can be entered too. That name belongs to whichever speaker won it, so the
 integration stores the address of the speaker that answered. When a speaker gets a new address
 from the router, discovery updates it.
 

@@ -4,7 +4,7 @@
     "step": {
       "user": {
         "title": "SoundTap-speaker toevoegen",
-        "description": "Vul het IP-adres van de speaker in. soundtap.local werkt ook: de speaker die daarop antwoordt, wordt onder zijn eigen adres toegevoegd.",
+        "description": "Speakers in je netwerk worden vanzelf gevonden en staan onder Ontdekt bij Apparaten & diensten. Vul dit alleen in voor een speaker die daar niet verschijnt: het IP-adres, of soundtap.local.",
         "data": {
           "host": "Host"
         },
