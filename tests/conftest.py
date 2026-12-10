@@ -161,8 +161,8 @@ class FakeSoundTap:
     async def leave_group(self) -> None:
         await self._record("leave_group")
 
-    async def update(self, tag: str | None = None) -> None:
-        await self._record("update", tag)
+    async def update(self, core: bool = True) -> None:
+        await self._record("update", core)
 
 
 @pytest.fixture(autouse=True)

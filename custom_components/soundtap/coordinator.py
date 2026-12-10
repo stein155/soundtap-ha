@@ -151,6 +151,7 @@ class SoundTapRelease:
     notes: str | None
     updatable: bool
     progress: int | None
+    core: bool = False
 
 
 class SoundTapReleaseCoordinator(DataUpdateCoordinator[SoundTapRelease]):
@@ -185,8 +186,14 @@ class SoundTapReleaseCoordinator(DataUpdateCoordinator[SoundTapRelease]):
         self.update_interval = (
             UPDATE_PROGRESS_INTERVAL if progress is not None else RELEASES_INTERVAL
         )
-        installed = _bare(releases.get("current") or version.get("version"))
-        stable = releases.get("stable") or {}
+        core = releases.get("core")
+        if isinstance(core, dict) and core.get("current"):
+            # SoundTap as one release, installed with POST /api/core-update.
+            installed = _bare(core["current"])
+            stable = core.get("latest") or {}
+        else:
+            installed = _bare(releases.get("current") or version.get("version"))
+            stable = releases.get("stable") or {}
         latest = _bare(stable.get("tag")) or installed
         return SoundTapRelease(
             installed=installed,
@@ -195,11 +202,12 @@ class SoundTapReleaseCoordinator(DataUpdateCoordinator[SoundTapRelease]):
             notes=stable.get("notes") or None,
             updatable=bool(releases.get("updatable")),
             progress=progress,
+            core=isinstance(core, dict) and bool(core.get("current")),
         )
 
 
 def _bare(version: str | None) -> str | None:
-    """Drop the app-v an app release tag starts with, so a tag compares with a version."""
+    """Drop the os-v, app-v or v a release tag starts with, so it compares with a version."""
     if not version:
         return None
-    return version.strip().removeprefix("app-").removeprefix("v")
+    return version.strip().removeprefix("app-").removeprefix("os-").removeprefix("v")

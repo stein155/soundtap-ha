@@ -32,8 +32,8 @@ async def async_setup_entry(
 class SoundTapUpdate(CoordinatorEntity[SoundTapReleaseCoordinator], UpdateEntity):
     """The SoundTap release a speaker runs, and the newest one it is offered.
 
-    Installing uses POST /api/update: the speaker fetches a signed release itself and
-    needs no key press for it (ADR 0118).
+    Installing uses POST /api/core-update (POST /api/update on older speakers): the
+    speaker fetches a signed release itself and needs no key press for it.
     """
 
     _attr_has_entity_name = True
@@ -93,7 +93,7 @@ class SoundTapUpdate(CoordinatorEntity[SoundTapReleaseCoordinator], UpdateEntity
     async def async_install(self, version: str | None, backup: bool, **kwargs: Any) -> None:
         """Install the newest release; the speaker picks it and checks its signature."""
         try:
-            await self._client.update()
+            await self._client.update(core=self.coordinator.data.core)
         except SoundTapError as err:
             raise HomeAssistantError(
                 translation_domain=DOMAIN,

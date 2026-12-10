@@ -114,12 +114,14 @@ class SoundTapClient:
         """GET /api/releases: the running release and the newest one offered."""
         return await self._request("GET", "/api/releases")
 
-    async def update(self, tag: str | None = None) -> Any:
-        """POST /api/update: install a signed release; needs no key press."""
-        body: dict[str, Any] = {"confirm": True}
-        if tag:
-            body["tag"] = tag
-        return await self._request("POST", "/api/update", body)
+    async def update(self, core: bool = True) -> Any:
+        """Install the newest signed release; needs no key press.
+
+        POST /api/core-update installs SoundTap as one release. A speaker from before
+        that release answers only POST /api/update, which installs the newest app.
+        """
+        path = "/api/core-update" if core else "/api/update"
+        return await self._request("POST", path, {"confirm": True})
 
     # Playback state
 

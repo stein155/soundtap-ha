@@ -47,7 +47,7 @@ Per speaker:
   - play a URL or a file from Home Assistant's media browser (`media_player.play_media`)
   - announcements (`announce: true`), text-to-speech included
   - grouping: `media_player.join` and `media_player.unjoin` start and end a SoundTap group
-- **Update**: the SoundTap app release the speaker runs and the newest one it is offered.
+- **Update**: the SoundTap release the speaker runs and the newest one it is offered; install it from HA.
   Installing asks the speaker to fetch and check the signed release itself; no button press on
   the speaker is needed.
 

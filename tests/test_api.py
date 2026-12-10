@@ -55,7 +55,8 @@ async def client(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker) -> So
             {"ip": "192.168.1.21"},
         ),
         (lambda c: c.leave_group(), "POST", "/api/multiroom/follow", {"host": ""}),
-        (lambda c: c.update(), "POST", "/api/update", {"confirm": True}),
+        (lambda c: c.update(), "POST", "/api/core-update", {"confirm": True}),
+        (lambda c: c.update(core=False), "POST", "/api/update", {"confirm": True}),
     ],
 )
 async def test_commands(  # noqa: PLR0917
